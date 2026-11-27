@@ -260,3 +260,19 @@ Job Applications
 - [X] Apply to 3 suitable Canada-based new-grad or junior developer positions.
 - [X] Record the company, role, application date, and status.
 We’ll start with LC 206 — Reverse Linked List. Have you worked with Java’s ListNode structure before?
+
+11.27
+Coding Practice — Linked Lists
+- [X] LC 876 — Middle of the Linked List — Easy.
+- [ ] LC 19 — Remove Nth Node From End of List — Medium.
+- [ ] LC 143 — Reorder List — Medium.
+Todo Project — Login-aware UI
+- [ ] Add GET /auth/me to identify the currently authenticated user.
+- [ ] Check login status when the frontend opens or refreshes.
+- [ ] Show login controls when logged out and task controls when logged in.
+- [ ] Test refresh, login and logout; commit the changes.
+Interview Fundamentals — SQL
+- [ ] Explain INNER JOIN vs LEFT JOIN and solve one practical query.
+Job Applications
+- [ ] Submit 3 additional applications, excluding previously applied roles.
+Let’s start with LC 876. Return the middle node; for an even-length list, return the second middle:
