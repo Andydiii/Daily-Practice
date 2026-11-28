@@ -264,8 +264,8 @@ We’ll start with LC 206 — Reverse Linked List. Have you worked with Java’s
 11.27
 Coding Practice — Linked Lists
 - [X] LC 876 — Middle of the Linked List — Easy.
-- [ ] LC 19 — Remove Nth Node From End of List — Medium.
-- [ ] LC 143 — Reorder List — Medium.
+- [X] LC 19 — Remove Nth Node From End of List — Medium.
+- [X] LC 143 — Reorder List — Medium.
 Todo Project — Login-aware UI
 - [ ] Add GET /auth/me to identify the currently authenticated user.
 - [ ] Check login status when the frontend opens or refreshes.
