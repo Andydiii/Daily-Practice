@@ -267,12 +267,12 @@ Coding Practice — Linked Lists
 - [X] LC 19 — Remove Nth Node From End of List — Medium.
 - [X] LC 143 — Reorder List — Medium.
 Todo Project — Login-aware UI
-- [ ] Add GET /auth/me to identify the currently authenticated user.
-- [ ] Check login status when the frontend opens or refreshes.
-- [ ] Show login controls when logged out and task controls when logged in.
-- [ ] Test refresh, login and logout; commit the changes.
+- [X] Add GET /auth/me to identify the currently authenticated user.
+- [X] Check login status when the frontend opens or refreshes.
+- [X] Show login controls when logged out and task controls when logged in.
+- [X] Test refresh, login and logout; commit the changes.
 Interview Fundamentals — SQL
 - [ ] Explain INNER JOIN vs LEFT JOIN and solve one practical query.
 Job Applications
-- [ ] Submit 3 additional applications, excluding previously applied roles.
+- [ ] Submit 10 additional applications, excluding previously applied roles.
 Let’s start with LC 876. Return the middle node; for an even-length list, return the second middle:

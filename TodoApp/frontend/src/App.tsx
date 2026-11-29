@@ -37,7 +37,7 @@ function App() {
   const [csrfToken, setCsrfToken] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState<TaskFilter>('all');
 
   const [page, setPage] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
@@ -47,10 +47,13 @@ function App() {
 
   const [loggingOut, setLoggingOut] = useState(false);
 
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [checkingLogin, setCheckingLogin] = useState(true);
+
   /*
     1. loadTasks() sends GET /tasks with credentials: "include", so the browser sends its JSESSIONID cookie.
     2. The server uses that ID to find the server-side HTTP session. Login changed the session ID and saved an authenticated SecurityContext in that session.
-    3. Spring Security loads that context. Your .anyRequest().authenticated() rule checks whether the request has an authenticated user before allowing it to reach TaskController. 
+    3. Spring Security loads that context. Your .anyRequest().authenticated() rule checks whether the request has an authenticated user before allowing it to reach TaskController.
     4. If allowed, getTasks() runs and returns its result.
   */
   async function loadTasks(
@@ -62,9 +65,9 @@ function App() {
     try {
       const trimmedKeyword = keyword.trim();
 
-      let url = 
-        `http://localhost:8080/tasks?page=${requestedPage}` + 
-        `&size=${pageSize}` + 
+      let url =
+        `http://localhost:8080/tasks?page=${requestedPage}` +
+        `&size=${pageSize}` +
         // encodeURIComponent() safely encodes search text for a URL—for example, an & in a title must not become another query parameter.
         `&search=${encodeURIComponent(trimmedKeyword)}`;
 
@@ -118,7 +121,7 @@ function App() {
           'X-CSRF-TOKEN': csrfToken
         },
         credentials: "include",
-        body: JSON.stringify({ title: newTaskTitle.trim() }) // convert js object into a JSON 
+        body: JSON.stringify({ title: newTaskTitle.trim() }) // convert js object into a JSON
       });
 
       if (!response.ok) {
@@ -204,7 +207,7 @@ function App() {
       const response = await fetch("http://localhost:8080/auth/csrf", {
         credentials: "include"
       });
-      
+
       // A 404 or 500 response does not make fetch throw. Our if (!response.ok) throw ... handles that case
       if (!response.ok) {
         throw new Error("Could not load the csrf Token");
@@ -236,6 +239,7 @@ Only the server-side CSRF token is cleared by your login code. React’s csrfTok
         throw new Error("failed to login");
       }
 
+      setIsLoggedIn(true);
       setEmail('');
       setPassword('');
 
@@ -266,6 +270,8 @@ Only the server-side CSRF token is cleared by your login code. React’s csrfTok
         throw new Error('Failed to log out');
       }
 
+      setIsLoggedIn(false);
+
       // Remove the previous user's task data from the screen.
       setTasks([]);
       setPage(0);
@@ -289,123 +295,157 @@ Only the server-side CSRF token is cleared by your login code. React’s csrfTok
     }
   }
 
+  async function checkLogin() {
+    try {
+      const response = await fetch("http://localhost:8080/auth/me", {
+        credentials: "include"
+      });
+
+      if (response.ok) {
+        setIsLoggedIn(true);
+      } else if (response.status === 401 || response.status === 403) {
+        setIsLoggedIn(false);
+      } else {
+        throw new Error("Could not check login status");
+      }
+    } catch (error) {
+      setErrorMessage("Could not check login status. PLease try again");
+    } finally {
+      setCheckingLogin(false);
+    }
+  }
+
   // it runs after App mounts, and React Strict Mode may run it twice in development, as you saw earlier
   useEffect(() => {
     loadCsrfToken();
+    checkLogin();
   }, [])
 
   return (
     <>
-      {errorMessage && <p role='alert'>{errorMessage}</p>}
-      <label htmlFor="email">email</label>
-      <input 
-        id="email" 
-        type="email" 
-        placeholder='Enter an Email' 
-        value={email} 
-        onChange={(event) => setEmail(event.target.value)}
-      />
-      <label htmlFor="password">Password</label>
-      <input 
-        id="password" 
-        type="password" 
-        placeholder='Enter a password' 
-        value={password}
-        onChange={(event) => setPassword(event.target.value)}
-      />
-      <button type="button" onClick={handleLogin} disabled={!csrfToken}>
-        login
-      </button>
-      <button type='button' onClick={handleLogout} disabled={loggingOut}>
-        {loggingOut ? 'Logging out...' : 'Logout'}
-      </button>
+      {/* Errors remain visible on both screens. */}
+      {errorMessage && <p role="alert">{errorMessage}</p>}
 
-      <label htmlFor="task-title">New task title</label>      
-      <input
-        id="task-title"
-        type="text"
-        placeholder='Enter a task title'
-        value={newTaskTitle}
-        onChange={(event) => { setNewTaskTitle(event.target.value) }}
-      />
-      <button type='button' onClick={createTask} disabled={creating}>
-        {creating ? 'Creating...' : 'Add a Task'}
-      </button>
-      <label htmlFor="task-filter">show-tasks: </label>
-      <select 
-        id="task-filter" 
-        
-        onChange={(event) => {
-          setFilter(event.target.value);
-        }
-      }>
-        <option value="all">All</option>
-        <option value="completed">Completed</option>
-        <option value="incomplete">Incomplete</option>
-      </select>
-      <button onClick={() => { loadTasks(0) }} disabled={loading}>
-        {loading ? 'Loading...' : 'Load Tasks'}
-      </button>
-      <button
-        onClick = {() => loadTasks(page - 1)}
-        disabled = {loading || page === 0 || totalPages === 0}
-      >
-        Previous
-      </button>
+      {checkingLogin ? (
+        <p>Checking login...</p>
+      ) : isLoggedIn ? (
+        <>
+          {/* Logged in: logout and task controls. */}
+          <button type='button' onClick={handleLogout} disabled={loggingOut || !csrfToken}>
+            {loggingOut ? 'Logging out...' : 'Logout'}
+          </button>
 
-      <span>
-        {totalPages === 0 
-        ? 'No Pages' 
-        : `Page ${page + 1} of ${totalPages}`}
-        {' '} - {totalElements} tasks
-      </span>
+          <label htmlFor="task-title">New task title</label>
+          <input
+            id="task-title"
+            type="text"
+            placeholder='Enter a task title'
+            value={newTaskTitle}
+            onChange={(event) => { setNewTaskTitle(event.target.value) }}
+          />
+          <button type='button' onClick={createTask} disabled={creating}>
+            {creating ? 'Creating...' : 'Add a Task'}
+          </button>
+          <label htmlFor="task-filter">show-tasks: </label>
+          <select
+            id="task-filter"
+            value={filter}
+            onChange={(event) => {
+              setFilter(event.target.value as TaskFilter);
+            }}
+          >
+            <option value="all">All</option>
+            <option value="completed">Completed</option>
+            <option value="incomplete">Incomplete</option>
+          </select>
+          <button onClick={() => { loadTasks(0) }} disabled={loading}>
+            {loading ? 'Loading...' : 'Load Tasks'}
+          </button>
+          <button
+            onClick={() => loadTasks(page - 1)}
+            disabled={loading || page === 0 || totalPages === 0}
+          >
+            Previous
+          </button>
 
-      <button 
-        onClick={() => {loadTasks(page + 1)}}
-        disabled={loading || page >= totalPages - 1}
-      >
-        Next
-      </button>
+          <span>
+            {totalPages === 0
+            ? 'No Pages'
+            : `Page ${page + 1} of ${totalPages}`}
+            {' '} - {totalElements} tasks
+          </span>
 
-      <input 
-        type="text" 
-        placeholder='Search Tasks' 
-        value={searchText} 
-        onChange={(event) => setSearchText(event.target.value)} 
-      />
+          <button
+            onClick={() => {loadTasks(page + 1)}}
+            disabled={loading || page >= totalPages - 1}
+          >
+            Next
+          </button>
 
-      <button
-        onClick={() => {loadTasks(0, searchText)}}
-        disabled={loading}
-      >
-        Search
-      </button>
+          <input
+            type="text"
+            placeholder='Search Tasks'
+            value={searchText}
+            onChange={(event) => setSearchText(event.target.value)}
+          />
 
-      <button 
-        onClick={() => {
-          setSearchText('');
-          loadTasks(0, '');
-        }}
-        disabled={loading}
-      >
-        Clear
-      </button>
+          <button
+            onClick={() => {loadTasks(0, searchText)}}
+            disabled={loading}
+          >
+            Search
+          </button>
 
-      {tasks.length === 0 && <p>No matching tasks.</p>}
-      {tasks.map((task) => (
-        <TaskCard
-          key={task.id}
-          id={task.id}
-          title={task.title}
-          completed={task.completed}
-          onComplete={handleComplete}
-          completing={completing}
-          onDelete={handleDelete}
-          onEdit={handleEdit}
-        />
-      ))}
+          <button
+            onClick={() => {
+              setSearchText('');
+              loadTasks(0, '');
+            }}
+            disabled={loading}
+          >
+            Clear
+          </button>
+
+          {tasks.length === 0 && <p>No matching tasks.</p>}
+          {tasks.map((task) => (
+            <TaskCard
+              key={task.id}
+              id={task.id}
+              title={task.title}
+              completed={task.completed}
+              onComplete={handleComplete}
+              completing={completing}
+              onDelete={handleDelete}
+              onEdit={handleEdit}
+            />
+          ))}
+        </>
+      ) : (
+        <>
+          {/* Logged out: login controls. */}
+          <label htmlFor="email">email</label>
+          <input
+            id="email"
+            type="email"
+            placeholder='Enter an Email'
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+          />
+          <label htmlFor="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder='Enter a password'
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
+          <button type="button" onClick={handleLogin} disabled={!csrfToken}>
+            login
+          </button>
+        </>
+      )}
     </>
-  )
+  );
 }
 
-export default App
+export default App;
