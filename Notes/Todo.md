@@ -266,6 +266,7 @@ Coding Practice — Linked Lists
 - [X] LC 876 — Middle of the Linked List — Easy.
 - [X] LC 19 — Remove Nth Node From End of List — Medium.
 - [X] LC 143 — Reorder List — Medium.
+- [X] LC 155 Min Stack
 Todo Project — Login-aware UI
 - [X] Add GET /auth/me to identify the currently authenticated user.
 - [X] Check login status when the frontend opens or refreshes.
@@ -274,5 +275,5 @@ Todo Project — Login-aware UI
 Interview Fundamentals — SQL
 - [ ] Explain INNER JOIN vs LEFT JOIN and solve one practical query.
 Job Applications
-- [ ] Submit 10 additional applications, excluding previously applied roles.
+- [X] Submit 10 additional applications, excluding previously applied roles.
 Let’s start with LC 876. Return the middle node; for an even-length list, return the second middle:
