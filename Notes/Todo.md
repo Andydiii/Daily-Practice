@@ -250,13 +250,30 @@ Coding Practice — Linked Lists
 - [X] LC 21 — Merge Two Sorted Lists
 - [X] LC 141 — Linked List Cycle
 Todo Project — Logout
-- [ ] Add backend logout that invalidates the authenticated session.
-- [ ] Add a frontend Logout button that sends the CSRF token.
-- [ ] Clear displayed tasks and authentication state after logout; refresh the CSRF token for the next login.
-- [ ] Test logout, blocked access afterward, and logging back in; commit the changes.
+- [X] Add backend logout that invalidates the authenticated session.
+- [X] Add a frontend Logout button that sends the CSRF token.
+- [X] Clear displayed tasks and authentication state after logout; refresh the CSRF token for the next login.
+- [X] Test logout, blocked access afterward, and logging back in; commit the changes.
 Interview Fundamentals
-- [ ] Explain PUT vs PATCH, including partial updates and idempotency.
+- [X] Explain PUT vs PATCH, including partial updates and idempotency.
 Job Applications
-- [ ] Apply to 3 suitable Canada-based new-grad or junior developer positions.
-- [ ] Record the company, role, application date, and status.
+- [X] Apply to 3 suitable Canada-based new-grad or junior developer positions.
+- [X] Record the company, role, application date, and status.
 We’ll start with LC 206 — Reverse Linked List. Have you worked with Java’s ListNode structure before?
+
+11.27
+Coding Practice — Linked Lists
+- [X] LC 876 — Middle of the Linked List — Easy.
+- [X] LC 19 — Remove Nth Node From End of List — Medium.
+- [X] LC 143 — Reorder List — Medium.
+- [X] LC 155 Min Stack
+Todo Project — Login-aware UI
+- [X] Add GET /auth/me to identify the currently authenticated user.
+- [X] Check login status when the frontend opens or refreshes.
+- [X] Show login controls when logged out and task controls when logged in.
+- [X] Test refresh, login and logout; commit the changes.
+Interview Fundamentals — SQL
+- [ ] Explain INNER JOIN vs LEFT JOIN and solve one practical query.
+Job Applications
+- [X] Submit 10 additional applications, excluding previously applied roles.
+Let’s start with LC 876. Return the middle node; for an even-length list, return the second middle:

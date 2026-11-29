@@ -133,3 +133,20 @@ with nextid in controller, concurrent inserts may could lead to reading the same
 
 **Why did you move task searching from the frontend to the backend, and how does that affect pagination**
 I moved frontend searching/filtering to backend because frontend searching only checks one page at a time since only one page is loaded at a time. The backend searches all tasks belong to the authenticated user and paginates all results properly.
+
+
+**Would you use PUT or PATCH, and why?**
+Suppose a task contains: 
+{
+  "id": 25,
+  "title": "Study Java",
+  "completed": false
+}
+
+You want to change only its title, leaving completed unchanged.
+
+```
+A: Correct—PATCH fits this update. A more precise explanation is:
+- PATCH applies a partial update. Here, you send only title, and completed stays unchanged.
+- PUT replaces the resource’s representation. You generally send its complete set of writable fields, even if some values stay the same. PUT does not mean every field’s value must change.
+```

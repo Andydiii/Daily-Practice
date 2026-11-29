@@ -1,6 +1,7 @@
 package com.andy.todo_api;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.Authentication;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -170,6 +172,19 @@ public class AuthController {
         */
         securityContextRepository.saveContext(context, request, response);
         return userId;
+    }
+
+
+    /*
+        This uses your existing setup where the authenticated principal stores the user ID.
+        - Logged in: Spring loads authentication from the session, and the endpoint returns something like {"id": 3}.
+        - Logged out: your existing .anyRequest().authenticated() rule blocks the request.
+        Keep this endpoint protected—don’t add it to permitAll().
+    */
+    @GetMapping("/auth/me")
+    public Map<String, Integer> getCurrentUser(Authentication authentication) {
+        int userId = (Integer) authentication.getPrincipal();
+        return Map.of("id", userId);
     }
 }
  
