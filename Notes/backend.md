@@ -253,7 +253,7 @@ String key = new String(letters); // convert a char array to a string
 **type**: must declare as `String` not `string`, there is no `string`
 **string comparison**: `DO NOT use == but use str1.equals(str2)`
 comapre with a char will alawys return false.
-**convert to int**: `Integer.parseInt(str)`
+**convert text to int**: `Integer.parseInt(str)`
 **length**: `str.length()`
 **access a index of string**: `str.charAt(i)`
 **convert to lower case**: `.toLowerCase()`, time: O(n), space: result in an extra string of length n => O(n)

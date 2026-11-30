@@ -277,3 +277,18 @@ Interview Fundamentals — SQL
 Job Applications
 - [X] Submit 10 additional applications, excluding previously applied roles.
 Let’s start with LC 876. Return the middle node; for an even-length list, return the second middle:
+
+
+- [X] LC 155 — Min Stack
+- [X] LC 739 — Daily Temperatures ← current
+- [X] LC 150 — Evaluate Reverse Polish Notation
+Todo Project — Registration UI
+- [ ] Add a registration form and connect it to the existing POST /auth/register endpoint.
+- [ ] Validate inputs and display backend errors, including an email already being registered.
+- [ ] Show a success message after registration and let the user log in.
+- [ ] Test registration → login → refresh → logout, then commit the changes.
+Interview Fundamentals — Java
+- [ ] Explain == versus .equals() for primitives and objects.
+- [ ] Explain how equals() and hashCode() work together in HashMap and HashSet.
+Job Applications
+- [ ] Submit 2–3 new applications to suitable Canada-based new grad or junior developer roles.
