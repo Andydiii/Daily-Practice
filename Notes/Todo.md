@@ -279,16 +279,24 @@ Job Applications
 Let’s start with LC 876. Return the middle node; for an even-length list, return the second middle:
 
 
-- [X] LC 155 — Min Stack
-- [X] LC 739 — Daily Temperatures ← current
+LeetCode
+- [x] LC 155 — Min Stack
+- [X] LC 739 — Daily Temperatures ← next
 - [X] LC 150 — Evaluate Reverse Polish Notation
-Todo Project — Registration UI
-- [ ] Add a registration form and connect it to the existing POST /auth/register endpoint.
-- [ ] Validate inputs and display backend errors, including an email already being registered.
-- [ ] Show a success message after registration and let the user log in.
-- [ ] Test registration → login → refresh → logout, then commit the changes.
-Interview Fundamentals — Java
-- [ ] Explain == versus .equals() for primitives and objects.
-- [ ] Explain how equals() and hashCode() work together in HashMap and HashSet.
-Job Applications
-- [ ] Submit 2–3 new applications to suitable Canada-based new grad or junior developer roles.
+Speech and Interview Practice
+- [ ] Rehearse your self-introduction and experience walkthrough.
+- [ ] Practise one Regulatory Registry API story: implementation, testing and a challenge.
+- [ ] Explain ==, .equals() and hashCode().
+- [ ] Design a task-management API verbally: endpoints, data model and ownership checks.
+Applications
+- [X] Apply to 5 additional suitable roles.
+- [X] one OA Engineered Intelligence Inc.
+- [X] book a time with Veeva
+
+[X] 1. LC104 — Maximum Depth of Binary Tree
+[X] 2. LC226 — Invert Binary Tree
+[X] 3. LC100 — Same Tree
+[X] 4. LC543 — Diameter of Binary Tree
+[X] 5. LC102 — Binary Tree Level Order Traversal
+[ ] Apply to new-grad/junior positions.
+[ ] Practice interview questions and improve your speech draft.

@@ -193,6 +193,25 @@ entries.sort((a, b) ->
 // Using Integer.compare(a.getValue(), b.getValue()) would give ascending order.
 ```
 
+## Queue
+```java
+Queue<Integer> queue = new ArrayDeque<>();
+
+// add element
+queue.offer("Allice");
+queue.offer("Bob");
+queue.offer("Charlie");
+
+// get front 
+queue.peek();
+
+// remove and return the front element
+queue.poll();
+
+// Remaining queue: [Bob, Charlie]
+System.out.println("Remaining: " + queue);
+```
+
 
 ## Stack(Last in first out)
 ```java
