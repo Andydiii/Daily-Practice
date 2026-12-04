@@ -298,5 +298,5 @@ Applications
 [X] 3. LC100 — Same Tree
 [X] 4. LC543 — Diameter of Binary Tree
 [X] 5. LC102 — Binary Tree Level Order Traversal
-[ ] Apply to new-grad/junior positions.
-[ ] Practice interview questions and improve your speech draft.
+[X] Apply to new-grad/junior positions.
+[X] Practice interview questions and improve your speech draft.
