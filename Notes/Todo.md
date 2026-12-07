@@ -300,3 +300,11 @@ Applications
 [X] 5. LC102 — Binary Tree Level Order Traversal
 [X] Apply to new-grad/junior positions.
 [X] Practice interview questions and improve your speech draft.
+
+[X] 1. LC110 — Balanced Binary Tree
+[X] 2. LC572 — Subtree of Another Tree
+[ ] 3. LC199 — Binary Tree Right Side View
+[ ] 4. LC98 — Validate Binary Search Tree
+[ ] 5. LC235 — Lowest Common Ancestor of a Binary Search Tree
+[ ] Job applications — already covered today with 50 submitted.
+[ ] Interview practice — review questions from your HR call and improve one experience answer.
