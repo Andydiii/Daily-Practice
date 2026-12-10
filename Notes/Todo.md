@@ -305,6 +305,6 @@ Applications
 [X] 2. LC572 — Subtree of Another Tree
 [X] 3. LC199 — Binary Tree Right Side View
 [X] 4. LC98 — Validate Binary Search Tree
-[ ] 5. LC235 — Lowest Common Ancestor of a Binary Search Tree
-[ ] Job applications — already covered today with 50 submitted.
-[ ] Interview practice — review questions from your HR call and improve one experience answer.
+[X] 5. LC235 — Lowest Common Ancestor of a Binary Search Tree
+[X] Job applications — already covered today with 50 submitted.
+[X] Interview practice — review questions from your HR call and improve one experience answer.
