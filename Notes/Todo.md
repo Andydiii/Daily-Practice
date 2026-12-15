@@ -303,8 +303,12 @@ Applications
 
 [X] 1. LC110 — Balanced Binary Tree
 [X] 2. LC572 — Subtree of Another Tree
-[X] 3. LC199 — Binary Tree Right Side View
+[X] 3. LC199 — Binary Tree Right Side View 
 [X] 4. LC98 — Validate Binary Search Tree
 [X] 5. LC235 — Lowest Common Ancestor of a Binary Search Tree
 [X] Job applications — already covered today with 50 submitted.
 [X] Interview practice — review questions from your HR call and improve one experience answer.
+
+- [X] LeetCode: 4/5 — the problems below.
+- [X] Applications: review 10 new postings and apply to suitable roles, excluding ones already shared.
+- [X] Interview practice: one project story and two technical follow-ups.
