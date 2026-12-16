@@ -314,7 +314,7 @@ Applications
 - [X] Interview practice: one project story and two technical follow-ups.
 
 - [X] [695. Max Area of Island](https://leetcode.com/problems/max-area-of-island/) | Medium | ⬜ |
-- [ ] [994. Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) | Medium | ⬜ |
+- [X] [994. Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) | Medium | ⬜ |
 - [ ] [133. Clone Graph](https://leetcode.com/problems/clone-graph/) | Medium | ⬜ |
 - [ ] [207. Course Schedule](https://leetcode.com/problems/course-schedule/) | Medium | ⬜ |
 - [ ] [417. Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/) | Medium | ⬜ |
