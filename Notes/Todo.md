@@ -315,6 +315,7 @@ Applications
 
 - [X] [695. Max Area of Island](https://leetcode.com/problems/max-area-of-island/) | Medium | ⬜ |
 - [X] [994. Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) | Medium | ⬜ |
-- [ ] [133. Clone Graph](https://leetcode.com/problems/clone-graph/) | Medium | ⬜ |
-- [ ] [207. Course Schedule](https://leetcode.com/problems/course-schedule/) | Medium | ⬜ |
-- [ ] [417. Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/) | Medium | ⬜ |
+- [X] assessment mthree  
+- [X] [133. Clone Graph](https://leetcode.com/problems/clone-graph/) | Medium | ⬜ |
+- [X] [207. Course Schedule](https://leetcode.com/problems/course-schedule/) | Medium | ⬜ |
+- [X] [417. Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/) | Medium | ⬜ |
