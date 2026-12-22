@@ -322,6 +322,6 @@ Applications
 - [ ] Todo application — Registration frontend
    - [X] Switch between login and registration forms.
    - [X] Implement the registration API call.
-   - [ ] Add frontend validation and error handling.
+   - [X] Add frontend validation and error handling.
    - [ ] Test the complete registration and login workflow.
    - [ ]  Commit our changes.

@@ -256,6 +256,11 @@ Only the server-side CSRF token is cleared by your login code. React’s csrfTok
   async function handleRegister() {
     setErrorMessage('');
 
+    if (!email.trim() || !password.trim()) {
+      setErrorMessage('Email and password are reuiqed.');
+      return;
+    }
+
     try {
       const response = await fetch(
         'http://localhost:8080/auth/register',
@@ -269,6 +274,16 @@ Only the server-side CSRF token is cleared by your login code. React’s csrfTok
           body: JSON.stringify({ email, password })
         }
       );
+
+      if (response.status === 409) {
+        setErrorMessage('This email is already registered.');
+        return;
+      }
+
+      if (response.status === 400) {
+        setErrorMessage('Please enter a valid email and password.');
+        return;
+      }
 
       if (!response.ok) {
         throw new Error('Registration failed');
@@ -473,7 +488,11 @@ Only the server-side CSRF token is cleared by your login code. React’s csrfTok
           </button>
           <button
             type='button'
-            onClick={() => {setIsRegistering(!isRegistering)}}
+            onClick={() => {
+              setIsRegistering(!isRegistering);
+              setErrorMessage('');
+              setPassword('');
+            }}
           >
             {isRegistering ? "Already have an account? Login" : "Don't have an account? Register"}
           </button>
