@@ -321,7 +321,7 @@ Applications
 - [X] [417. Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/) | Medium | ⬜ |
 - [ ] Todo application — Registration frontend
    - [X] Switch between login and registration forms.
-   - [ ] Implement the registration API call.
+   - [X] Implement the registration API call.
    - [ ] Add frontend validation and error handling.
    - [ ] Test the complete registration and login workflow.
    - [ ]  Commit our changes.

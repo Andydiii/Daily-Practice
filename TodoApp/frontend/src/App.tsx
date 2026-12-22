@@ -253,6 +253,33 @@ Only the server-side CSRF token is cleared by your login code. React’s csrfTok
     }
   }
 
+  async function handleRegister() {
+    setErrorMessage('');
+
+    try {
+      const response = await fetch(
+        'http://localhost:8080/auth/register',
+        {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'content-type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken
+          },
+          body: JSON.stringify({ email, password })
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Registration failed');
+      }
+
+      setPassword('');
+      setIsRegistering(false);
+    } catch {
+      setErrorMessage('Unable to register. Please try again.');
+    }
+  }
 
   async function handleLogout() {
     setErrorMessage('');
@@ -441,8 +468,8 @@ Only the server-side CSRF token is cleared by your login code. React’s csrfTok
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
-          <button type="button" onClick={handleLogin} disabled={!csrfToken}>
-            login
+          <button type="button" onClick={isRegistering ? handleRegister : handleLogin} disabled={!csrfToken}>
+            {isRegistering ? 'Register' : 'Login'}
           </button>
           <button
             type='button'
