@@ -319,9 +319,9 @@ Applications
 - [X] [133. Clone Graph](https://leetcode.com/problems/clone-graph/) | Medium | ⬜ |
 - [X] [207. Course Schedule](https://leetcode.com/problems/course-schedule/) | Medium | ⬜ |
 - [X] [417. Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/) | Medium | ⬜ |
-- [ ] Todo application — Registration frontend
+- [X] Todo application — Registration frontend
    - [X] Switch between login and registration forms.
    - [X] Implement the registration API call.
    - [X] Add frontend validation and error handling.
-   - [ ] Test the complete registration and login workflow.
-   - [ ]  Commit our changes.
+   - [X] Test the complete registration and login workflow.
+   - [X]  Commit our changes.
