@@ -49,6 +49,7 @@ function App() {
 
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [checkingLogin, setCheckingLogin] = useState(true);
+  const [isRegistering, setIsRegistering] = useState(false);
 
   /*
     1. loadTasks() sends GET /tasks with credentials: "include", so the browser sends its JSESSIONID cookie.
@@ -422,6 +423,7 @@ Only the server-side CSRF token is cleared by your login code. React’s csrfTok
         </>
       ) : (
         <>
+          <h2>{isRegistering ? "Register" : "Login"}</h2>
           {/* Logged out: login controls. */}
           <label htmlFor="email">email</label>
           <input
@@ -441,6 +443,12 @@ Only the server-side CSRF token is cleared by your login code. React’s csrfTok
           />
           <button type="button" onClick={handleLogin} disabled={!csrfToken}>
             login
+          </button>
+          <button
+            type='button'
+            onClick={() => {setIsRegistering(!isRegistering)}}
+          >
+            {isRegistering ? "Already have an account? Login" : "Don't have an account? Register"}
           </button>
         </>
       )}
