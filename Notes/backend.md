@@ -212,6 +212,12 @@ queue.poll();
 System.out.println("Remaining: " + queue);
 ```
 
+## minHeap/priority queue
+minheap: `PriorityQueue<Integer> minHeap = new PriorityQueue<>();`
+insert a value: `offer(val)` 	O(log n)
+Remove and return the minimum: `poll()`	O(log n)
+Return the minimum without removing it: `peek()`	O(1)
+size: `size()`	O(1)
 
 ## Stack(Last in first out)
 ```java
