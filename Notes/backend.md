@@ -193,6 +193,31 @@ entries.sort((a, b) ->
 // Using Integer.compare(a.getValue(), b.getValue()) would give ascending order.
 ```
 
+## Queue
+```java
+Queue<Integer> queue = new ArrayDeque<>();
+
+// add element
+queue.offer("Allice");
+queue.offer("Bob");
+queue.offer("Charlie");
+
+// get front 
+queue.peek();
+
+// remove and return the front element
+queue.poll();
+
+// Remaining queue: [Bob, Charlie]
+System.out.println("Remaining: " + queue);
+```
+
+## minHeap/priority queue
+minheap: `PriorityQueue<Integer> minHeap = new PriorityQueue<>();`
+insert a value: `offer(val)` 	O(log n)
+Remove and return the minimum: `poll()`	O(log n)
+Return the minimum without removing it: `peek()`	O(1)
+size: `size()`	O(1)
 
 ## Stack(Last in first out)
 ```java
@@ -253,7 +278,7 @@ String key = new String(letters); // convert a char array to a string
 **type**: must declare as `String` not `string`, there is no `string`
 **string comparison**: `DO NOT use == but use str1.equals(str2)`
 comapre with a char will alawys return false.
-**convert to int**: `Integer.parseInt(str)`
+**convert text to int**: `Integer.parseInt(str)`
 **length**: `str.length()`
 **access a index of string**: `str.charAt(i)`
 **convert to lower case**: `.toLowerCase()`, time: O(n), space: result in an extra string of length n => O(n)

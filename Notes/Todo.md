@@ -277,3 +277,51 @@ Interview Fundamentals — SQL
 Job Applications
 - [X] Submit 10 additional applications, excluding previously applied roles.
 Let’s start with LC 876. Return the middle node; for an even-length list, return the second middle:
+
+
+LeetCode
+- [x] LC 155 — Min Stack
+- [X] LC 739 — Daily Temperatures ← next
+- [X] LC 150 — Evaluate Reverse Polish Notation
+Speech and Interview Practice
+- [ ] Rehearse your self-introduction and experience walkthrough.
+- [ ] Practise one Regulatory Registry API story: implementation, testing and a challenge.
+- [ ] Explain ==, .equals() and hashCode().
+- [ ] Design a task-management API verbally: endpoints, data model and ownership checks.
+Applications
+- [X] Apply to 5 additional suitable roles.
+- [X] one OA Engineered Intelligence Inc.
+- [X] book a time with Veeva
+
+[X] 1. LC104 — Maximum Depth of Binary Tree
+[X] 2. LC226 — Invert Binary Tree
+[X] 3. LC100 — Same Tree
+[X] 4. LC543 — Diameter of Binary Tree
+[X] 5. LC102 — Binary Tree Level Order Traversal
+[X] Apply to new-grad/junior positions.
+[X] Practice interview questions and improve your speech draft.
+
+[X] 1. LC110 — Balanced Binary Tree
+[X] 2. LC572 — Subtree of Another Tree
+[X] 3. LC199 — Binary Tree Right Side View 
+[X] 4. LC98 — Validate Binary Search Tree
+[X] 5. LC235 — Lowest Common Ancestor of a Binary Search Tree
+[X] Job applications — already covered today with 50 submitted.
+[X] Interview practice — review questions from your HR call and improve one experience answer.
+
+- [X] LeetCode: 4/5 — the problems below.
+- [X] Applications: review 10 new postings and apply to suitable roles, excluding ones already shared.
+- [X] Interview practice: one project story and two technical follow-ups.
+
+- [X] [695. Max Area of Island](https://leetcode.com/problems/max-area-of-island/) | Medium | ⬜ |
+- [X] [994. Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) | Medium | ⬜ |
+- [X] assessment mthree  
+- [X] [133. Clone Graph](https://leetcode.com/problems/clone-graph/) | Medium | ⬜ |
+- [X] [207. Course Schedule](https://leetcode.com/problems/course-schedule/) | Medium | ⬜ |
+- [X] [417. Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/) | Medium | ⬜ |
+- [X] Todo application — Registration frontend
+   - [X] Switch between login and registration forms.
+   - [X] Implement the registration API call.
+   - [X] Add frontend validation and error handling.
+   - [X] Test the complete registration and login workflow.
+   - [X]  Commit our changes.
